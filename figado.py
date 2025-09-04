@@ -37,7 +37,7 @@ def classificar_risco(valor):
         return "Alto"
 
 def determinar_tendencia(slope):
-    if slope > 0.2:  # sensibilidade do sistema como todo
+    if slope > 0.2:  # sensibilidade do sistema como todo, cada alteração de >= a 0.2, ja influencia no sistema pra (subindo) ou (diminuindo)
         return "Subindo"
     elif slope < -0.2:
         return "Descendo"
@@ -55,12 +55,11 @@ def calcular_previsao():
         messagebox.showerror("Erro", "Digite apenas números separados por vírgula.")
         return
 
-    x = list(range(1, len(exames)+1))
+    x = list(range(1, len(exames)+1)) # x = list(range(1, len(exames)+1)) # faz uma lista x, len retorna o tanto de numeros em exames, e conforme vai adicionando exames, vai contando +1 em exames q é uma lista
     y = exames
 
     lr = LinearRegression(x, y)
-    previsao_proximo = lr.previsao(len(exames)+1)
-    risco = classificar_risco(previsao_proximo)
+    previsao_proximo = lr.previsao(len(exames)+1) # calcula a previsão para o próximo exame, seguindo a tendência dos exames já inseridos
     tendencia = determinar_tendencia(lr.slope)
 
     lista_exames.delete(0, tk.END)
